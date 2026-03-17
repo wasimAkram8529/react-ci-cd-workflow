@@ -50,10 +50,7 @@ pipeline {
 
         stage("Test"){
             steps{
-                sh '''
-                  echo "Testing started...."
-                  echo "Testing Ended......"
-                '''
+                sh 'npm run test'
             }
         }
 
@@ -72,7 +69,7 @@ pipeline {
     post {
         always {
             echo "Final cleanup..."
-            cleanWs() // safe now, deploy has already used the build
+            cleanWs()
         }
     }
 }
